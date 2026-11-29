@@ -59,10 +59,10 @@ Project:
    Module: FTOptix.NetLogic
    Version: 4.0
  Statistics:
-  TotalNodeCount: 236
-  Objects: 94
+  TotalNodeCount: 267
+  Objects: 98
   ObjectTypes: 1
-  Variables: 140
+  Variables: 167
   VariableTypes: 0
   DataTypes: 0
   Methods: 1

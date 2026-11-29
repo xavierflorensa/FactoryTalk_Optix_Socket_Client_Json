@@ -24,11 +24,20 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
     
     [ExportMethod]
     
-    public void Message_send(NodeId textboxNodeId,NodeId textboxNodeId2, NodeId textboxNodeId4)
+    public void Message_send(
+        NodeId textboxNodeId,
+        NodeId textboxNodeId2, 
+        NodeId textboxNodeId4,
+        NodeId textboxNodeId5,
+        NodeId textboxNodeId6
+        )
     {
         var textbox = InformationModel.Get<TextBox>(textboxNodeId);
         var textbox2 = InformationModel.Get<TextBox>(textboxNodeId2);
         var textbox4 = InformationModel.Get<TextBox>(textboxNodeId4);
+        var textbox5 = InformationModel.Get<TextBox>(textboxNodeId5);
+        var textbox6 = InformationModel.Get<TextBox>(textboxNodeId6);
+
         Log.Info("A button has been pressed");
         textbox.FontSize = 40;
         var missatge = textbox.Text;
@@ -45,20 +54,26 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         string response = sr.ReadLine();
         //Console.WriteLine(response);
         Log.Info(response);
-        textbox2.FontSize = 40;
         textbox2.Text = response;
 
-        var match = Regex.Match(response ?? string.Empty, @"^\s*\{\s*""?PLCvariable1""?\s*:\s*(?<value>[0-9]+)\s*\}\s*$");
+        SetTextboxValue(response, "PLCvariable1", textbox4);
+        SetTextboxValue(response, "PLCvariable2", textbox5);
+        SetTextboxValue(response, "PLCvariable3", textbox6);
+        
+    }
+
+    private void SetTextboxValue(string response, string variableName, TextBox textbox)
+    {
+        var pattern = $@"(?:^|[{{,]\s*)""?{Regex.Escape(variableName)}""?\s*:\s*(?<value>[0-9]+)(?=\s*(?:,|}}))";
+        var match = Regex.Match(response ?? string.Empty, pattern);
         if (match.Success &&
             int.TryParse(match.Groups["value"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var value) &&
             value <= 200)
         {
-            textbox4.Text = value.ToString(CultureInfo.InvariantCulture);
+            textbox.Text = value.ToString(CultureInfo.InvariantCulture);
+            return;
         }
-        else
-        {
-            Log.Error($"Could not parse PLCvariable1 value from response: {response}");
-        }
-        
+
+        Log.Error($"Could not parse a value between 0 and 200 for {variableName} from response: {response}");
     }
  }
