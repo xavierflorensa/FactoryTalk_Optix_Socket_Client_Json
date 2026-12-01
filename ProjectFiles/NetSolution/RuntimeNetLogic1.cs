@@ -29,7 +29,10 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         NodeId textboxNodeId2, 
         NodeId textboxNodeId4,
         NodeId textboxNodeId5,
-        NodeId textboxNodeId6
+        NodeId textboxNodeId6,
+        NodeId textboxNodeId7,
+        NodeId textboxNodeId8,
+        NodeId textboxNodeId9
         )
     {
         var textbox = InformationModel.Get<TextBox>(textboxNodeId);
@@ -37,6 +40,10 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         var textbox4 = InformationModel.Get<TextBox>(textboxNodeId4);
         var textbox5 = InformationModel.Get<TextBox>(textboxNodeId5);
         var textbox6 = InformationModel.Get<TextBox>(textboxNodeId6);
+        var textbox7 = InformationModel.Get<TextBox>(textboxNodeId7);
+        var textbox8 = InformationModel.Get<TextBox>(textboxNodeId8);
+        var textbox9 = InformationModel.Get<TextBox>(textboxNodeId9);
+
 
         Log.Info("A button has been pressed");
         textbox.FontSize = 40;
@@ -59,6 +66,9 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         SetTextboxValue(response, "PLCvariable1", textbox4);
         SetTextboxValue(response, "PLCvariable2", textbox5);
         SetTextboxValue(response, "PLCvariable3", textbox6);
+        SetTextboxValue(response, "PLCvariable1_1100", textbox7);
+        SetTextboxValue(response, "PLCvariable2_1100", textbox8);
+        SetTextboxValue(response, "PLCvariable3_1100", textbox9);
         
     }
 
