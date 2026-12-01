@@ -20,7 +20,7 @@ using System.Diagnostics;
 public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
 { 
     
-    TcpClient client = new TcpClient("127.0.0.1", 2000);
+    TcpClient client = new TcpClient("192.168.1.2", 2000);
     
     [ExportMethod]
     
@@ -64,16 +64,15 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
 
     private void SetTextboxValue(string response, string variableName, TextBox textbox)
     {
-        var pattern = $@"(?:^|[{{,]\s*)""?{Regex.Escape(variableName)}""?\s*:\s*(?<value>[0-9]+)(?=\s*(?:,|}}))";
+        var pattern = $@"(?:^|[{{,]\s*)""?{Regex.Escape(variableName)}""?\s*:\s*(?<quote>"")?(?<value>-?[0-9]+(?:,[0-9]{{3}})*)(?(quote)"")(?=\s*(?:,|}}))";
         var match = Regex.Match(response ?? string.Empty, pattern);
         if (match.Success &&
-            int.TryParse(match.Groups["value"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var value) &&
-            value <= 200)
+            int.TryParse(match.Groups["value"].Value.Replace(",", string.Empty), NumberStyles.Integer, CultureInfo.InvariantCulture, out var value))
         {
             textbox.Text = value.ToString(CultureInfo.InvariantCulture);
             return;
         }
 
-        Log.Error($"Could not parse a value between 0 and 200 for {variableName} from response: {response}");
+        Log.Error($"Could not parse a 32-bit integer for {variableName} from response: {response}");
     }
  }
