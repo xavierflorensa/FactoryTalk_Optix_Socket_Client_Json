@@ -20,7 +20,7 @@ using System.Diagnostics;
 public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
 { 
     
-    TcpClient client = new TcpClient("192.168.1.2", 2000);
+    TcpClient client = new TcpClient("127.0.0.1", 2000);
     
     [ExportMethod]
     
