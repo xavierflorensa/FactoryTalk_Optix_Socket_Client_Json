@@ -32,7 +32,8 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         NodeId textboxNodeId6,
         NodeId textboxNodeId7,
         NodeId textboxNodeId8,
-        NodeId textboxNodeId9
+        NodeId textboxNodeId9,
+        NodeId textboxNodeId28
         )
     {
         var textbox = InformationModel.Get<TextBox>(textboxNodeId);
@@ -43,10 +44,12 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         var textbox7 = InformationModel.Get<TextBox>(textboxNodeId7);
         var textbox8 = InformationModel.Get<TextBox>(textboxNodeId8);
         var textbox9 = InformationModel.Get<TextBox>(textboxNodeId9);
+        var textbox28 = InformationModel.Get<TextBox>(textboxNodeId28);
 
 
+        textbox.Text = $"{{PLCWriteVariable1:{textbox28.Text}}}";
         Log.Info("A button has been pressed");
-        textbox.FontSize = 40;
+        //textbox.FontSize = 40;
         var missatge = textbox.Text;
         string messageToSend = missatge;
         int byteCount = Encoding.ASCII.GetByteCount(messageToSend + 1);
