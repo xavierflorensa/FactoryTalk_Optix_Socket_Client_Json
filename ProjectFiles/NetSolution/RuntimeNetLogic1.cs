@@ -113,6 +113,21 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         SetTextboxValue(response, "PLCvariable7", textbox10);
         SetTextboxValue(response, "PLCvariable8", textbox11);
         SetTextboxValue(response, "PLCvariable9", textbox12);
+        SetTextboxValue(response, "PLCvariable10", textbox13);
+        SetTextboxValue(response, "PLCvariable11", textbox14);
+        SetTextboxValue(response, "PLCvariable12", textbox15);
+        SetTextboxValue(response, "PLCvariable13", textbox16);
+        SetTextboxValue(response, "PLCvariable14", textbox17);
+        SetTextboxValue(response, "PLCvariable15", textbox18);
+        SetTextboxValue(response, "PLCvariable16", textbox19);
+        SetTextboxValue(response, "PLCvariable17", textbox20);
+        SetTextboxValue(response, "PLCvariable18", textbox21);
+        SetTextboxValue(response, "PLCvariable19", textbox22);
+        SetTextboxValue(response, "PLCvariable20", textbox23);
+        SetTextboxValue(response, "PLCvariable21", textbox24);
+        SetTextboxValue(response, "PLCvariable22", textbox25);
+        SetTextboxValue(response, "PLCvariable23", textbox26);
+        SetTextboxValue(response, "PLCvariable24", textbox27);
 
 
         //fet per Xavier Florensa
