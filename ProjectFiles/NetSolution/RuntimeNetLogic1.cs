@@ -51,8 +51,20 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         NodeId textboxNodeId25,
         NodeId textboxNodeId26,
         NodeId textboxNodeId27,
-        NodeId textboxNodeId28
+        NodeId textboxNodeId28,
+        NodeId textboxNodeId29,
+        NodeId textboxNodeId30,
+        NodeId textboxNodeId31,
+        NodeId textboxNodeId32,
+        NodeId textboxNodeId33,
+        NodeId textboxNodeId34,
+        NodeId textboxNodeId35,
+        NodeId textboxNodeId36,
+        NodeId textboxNodeId37,
+        NodeId textboxNodeId38,
+        NodeId textboxNodeId39
         )
+        
     {
         var textbox = InformationModel.Get<TextBox>(textboxNodeId);
         var textbox2 = InformationModel.Get<TextBox>(textboxNodeId2);
@@ -81,9 +93,20 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         var textbox26 = InformationModel.Get<TextBox>(textboxNodeId26);
         var textbox27 = InformationModel.Get<TextBox>(textboxNodeId27);
         var textbox28 = InformationModel.Get<TextBox>(textboxNodeId28);
+        var textbox29 = InformationModel.Get<TextBox>(textboxNodeId29);
+        var textbox30 = InformationModel.Get<TextBox>(textboxNodeId30);
+        var textbox31 = InformationModel.Get<TextBox>(textboxNodeId31);
+        var textbox32 = InformationModel.Get<TextBox>(textboxNodeId32);
+        var textbox33 = InformationModel.Get<TextBox>(textboxNodeId33);
+        var textbox34 = InformationModel.Get<TextBox>(textboxNodeId34);
+        var textbox35 = InformationModel.Get<TextBox>(textboxNodeId35);
+        var textbox36 = InformationModel.Get<TextBox>(textboxNodeId36);
+        var textbox37 = InformationModel.Get<TextBox>(textboxNodeId37);
+        var textbox38 = InformationModel.Get<TextBox>(textboxNodeId38);
+        var textbox39 = InformationModel.Get<TextBox>(textboxNodeId39);
 
-
-        textbox.Text = $"{{PLCWriteVariable1:{textbox28.Text}}}";
+        //textbox.Text = $"{{PLCWriteVariable1:{textbox28.Text}}}";
+        textbox.Text = $"{{PLCWriteVariable1:{textbox28.Text},PLCWriteVariable2:{textbox29.Text},PLCWriteVariable3:{textbox30.Text},PLCWriteVariable4:{textbox31.Text},PLCWriteVariable5:{textbox32.Text},PLCWriteVariable6:{textbox33.Text},PLCWriteVariable7:{textbox34.Text},PLCWriteVariable8:{textbox35.Text},PLCWriteVariable9:{textbox36.Text},PLCWriteVariable10:{textbox37.Text},PLCWriteVariable11:{textbox38.Text},PLCWriteVariable12:{textbox39.Text}}}";
         Log.Info("A button has been pressed");
         //textbox.FontSize = 40;
         var missatge = textbox.Text;
